@@ -1,11 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vCard - Antonino Cirruto</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        color: #333;
+    }
+
+    /* HEADER ROSSO */
+    .header {
+        background: #d8232a;
+        color: white;
+        text-align: center;
+        padding: 80px 20px; /* Altezza aumentata */
+    }
+
+    .header img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: white;
+        padding: 10px;
+        display: block;
+        margin: 0 auto 20px; /* Logo centrato */
+    }
+
+    h1 {
+        margin: 10px 0 5px;
+        font-size: 28px;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    /* BOX CONTATTI */
+    .card {
+        max-width: 600px;
+        background: white;
+        margin: 20px auto 30px; /* Nessuna sovrapposizione, 20px di distanza */
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .row {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .row:last-child {
+        border-bottom: none;
+    }
+
+    .label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #777;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+    }
+
+    .value {
+        font-size: 16px;
+        color: #333;
+    }
+
+    .value a {
+        color: #d8232a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    /* BOTTONE AGGIUNGI CONTATTO */
+    .btn-add {
+        background: #d8232a;
+        color: white;
+        display: block;
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 25px;
+    }
+
+    .btn-add:hover {
+        background: #b71c21;
+    }
+
+</style>
 </head>
 <body>
-    ciao
+
+<!-- HEADER -->
+<div class="header">
+    <img src="https://via.placeholder.com/120" alt="Logo">
+    <h1>Antonino Cirruto</h1>
+    <h2>Project Manager & Team Leader Application</h2>
+</div>
+
+<!-- CARD CONTATTI -->
+<div class="card">
+
+    <div class="row">
+        <div class="label">Telefono</div>
+        <div class="value">
+            <a href="tel:3486021105">3486021105</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">Email</div>
+        <div class="value">
+            <a href="mailto:antonino.cirruto@binetwork.it">antonino.cirruto@binetwork.it</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">Sito Web</div>
+        <div class="value">
+            <a href="https://www.binetwork.it" target="_blank">www.binetwork.it</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">Indirizzo</div>
+        <div class="value">
+            Piazza Maestri del Lavoro 4, Cernusco sul Naviglio, Lombardia, 20063, Italia
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">Azienda / Ruolo</div>
+        <div class="value">
+            BI Network srl — Project Manager & Team Leader Application
+        </div>
+    </div>
+
+    <button class="btn-add" onclick="addContact()">Aggiungi contatto</button>
+
+</div>
+
+<!-- SCRIPT GENERAZIONE VCARD -->
+<script>
+function addContact() {
+
+    const vcard =
+`BEGIN:VCARD
+VERSION:3.0
+N:Cirruto;Antonino;;;
+FN:Antonino Cirruto
+TITLE:Project Manager & Team Leader Application
+ORG:BI Network srl
+TEL;TYPE=CELL:3486021105
+EMAIL:antonino.cirruto@binetwork.it
+URL:https://www.binetwork.it
+ADR;TYPE=WORK:;;Piazza Maestri del Lavoro 4;Cernusco sul Naviglio;Lombardia;20063;Italia
+END:VCARD`;
+
+    const blob = new Blob([vcard], { type: "text/vcard" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Antonino_Cirruto.vcf";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
 </body>
 </html>
